@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ORBITAL FLOW | AI Logistics Command Center</title>
+<meta name="description" content="Modern fictional B2B SaaS website for AI-powered logistics automation, warehouse orchestration and supply chain intelligence.">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<!-- Plugins -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+tailwind.config = {
+theme:{
+extend:{
+fontFamily:{sans:['Space Grotesk','sans-serif']},
+colors:{
+ink:'#070B17',
+neon:'#6D5DF6',
+cyan:'#22D3EE'
+}
+}
+}
+}
+</script>
+
+<style>
+body{
+font-family:'Space Grotesk',sans-serif;
+background:#070B17;
+color:#fff;
+overflow-x:hidden;
+}
+
+.space-bg{
+background:
+radial-gradient(circle at 15% 20%, rgba(109,93,246,.25), transparent 30%),
+radial-gradient(circle at 80% 15%, rgba(34,211,238,.18), transparent 28%),
+#070B17;
+}
+
+.glass{
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(14px);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.card{
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+transition:.35s ease;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:rgba(34,211,238,.45);
+box-shadow:0 20px 60px rgba(34,211,238,.08);
+}
+
+.glow-btn{
+background:linear-gradient(135deg,#6D5DF6,#22D3EE);
+box-shadow:0 20px 40px rgba(34,211,238,.18);
+}
+
+.hero-img{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:.23;
+filter:saturate(0) contrast(1.1);
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,rgba(7,11,23,.75),rgba(7,11,23,.45));
+}
+
+.parallax{
+transform:translateY(0);
+}
+
+.grid-line{
+background-image:
+linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+background-size:42px 42px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 w-full z-50 px-6 py-4">
+<div class="max-w-7xl mx-auto glass rounded-2xl px-7 py-4 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon to-cyan flex items-center justify-center font-black text-black">O</div>
+<div>
+<div class="font-extrabold text-xl">ORBITAL FLOW</div>
+<div class="text-[10px] uppercase tracking-[0.3em] text-slate-400">AI Logistics OS</div>
+</div>
+</div>
+
+<div class="hidden lg:flex gap-8 text-sm font-bold text-slate-300">
+<a href="#platform" class="hover:text-cyan-300">Platform</a>
+<a href="#features" class="hover:text-cyan-300">Features</a>
+<a href="#results" class="hover:text-cyan-300">Results</a>
+<a href="#pricing" class="hover:text-cyan-300">Plans</a>
+</div>
+
+<a href="#contact" class="glow-btn text-black font-black px-5 py-3 rounded-xl">
+Book Demo
+</a>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="space-bg grid-line pt-44 pb-32 px-6 relative overflow-hidden">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+<div class="hero-copy relative z-10">
+
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-cyan text-xs font-black uppercase tracking-[0.25em] mb-7">
+<i data-lucide="satellite" class="w-4 h-4"></i>
+Future Supply Chains
+</div>
+
+<h1 class="text-6xl lg:text-8xl font-extrabold leading-[0.95] tracking-tight mb-8">
+Move Freight With
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan to-white">
+Machine Precision
+</span>
+</h1>
+
+<p class="text-xl text-slate-300 leading-relaxed mb-10 max-w-xl">
+AI-powered routing, warehouse synchronization and real-time logistics intelligence for modern B2B operations.
+</p>
+
+<div class="flex flex-col sm:flex-row gap-4">
+<a href="#contact" class="glow-btn text-black px-8 py-4 rounded-2xl font-black text-center">
+Launch Demo
+</a>
+
+<a href="#platform" class="border border-white/15 px-8 py-4 rounded-2xl font-bold text-center hover:border-cyan transition">
+Explore Platform
+</a>
+</div>
+
+</div>
+
+<!-- HERO IMAGE PANEL -->
+<div class="relative card rounded-[2rem] min-h-[620px]">
+
+<img
+src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80"
+class="hero-img parallax"
+alt="Cargo containers and logistics port"
+/>
+
+<div class="overlay"></div>
+
+<div class="relative z-10 p-8 h-full flex flex-col justify-end">
+
+<div class="grid grid-cols-3 gap-4 mb-5">
+<div class="glass rounded-2xl p-4">
+<div class="text-xs text-slate-400">Fleet</div>
+<div class="text-2xl font-black">148</div>
+</div>
+<div class="glass rounded-2xl p-4">
+<div class="text-xs text-slate-400">Routes</div>
+<div class="text-2xl font-black">382</div>
+</div>
+<div class="glass rounded-2xl p-4">
+<div class="text-xs text-slate-400">ETA</div>
+<div class="text-2xl font-black text-cyan">96%</div>
+</div>
+</div>
+
+<div class="glass rounded-2xl p-5">
+<div class="text-sm text-slate-300 mb-2">Global Operations Board</div>
+<div class="h-2 bg-white/10 rounded-full">
+<div class="h-full w-[86%] bg-gradient-to-r from-neon to-cyan rounded-full"></div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform" class="py-28 px-6">
+<div class="max-w-7xl mx-auto">
+
+<div class="max-w-3xl mb-16">
+<h2 class="text-5xl font-extrabold mb-5">Built for High-Speed Operations</h2>
+<p class="text-slate-400 text-lg">
+One connected environment for transport, warehousing and operational decision-making.
+</p>
+</div>
+
+<div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+<div class="card rounded-3xl p-8">
+<i data-lucide="truck" class="text-cyan mb-5 w-8 h-8"></i>
+<h3 class="text-2xl font-black mb-3">Smart Routing</h3>
+<p class="text-slate-400">AI assigns faster and cheaper routes automatically.</p>
+</div>
+
+<div class="card rounded-3xl p-8">
+<i data-lucide="warehouse" class="text-cyan mb-5 w-8 h-8"></i>
+<h3 class="text-2xl font-black mb-3">Warehouse Sync</h3>
+<p class="text-slate-400">Dock scheduling and live stock movement visibility.</p>
+</div>
+
+<div class="card rounded-3xl p-8">
+<i data-lucide="brain-circuit" class="text-cyan mb-5 w-8 h-8"></i>
+<h3 class="text-2xl font-black mb-3">Predictive AI</h3>
+<p class="text-slate-400">Detect delays before they cost money.</p>
+</div>
+
+<div class="card rounded-3xl p-8">
+<i data-lucide="shield-check" class="text-cyan mb-5 w-8 h-8"></i>
+<h3 class="text-2xl font-black mb-3">Enterprise Security</h3>
+<p class="text-slate-400">Permissions, logs and secure workflows.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- IMAGE FEATURE -->
+<section id="features" class="py-28 px-6">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10">
+
+<div class="card rounded-[2rem] min-h-[520px] relative">
+
+<img
+src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80"
+class="hero-img"
+alt="Modern warehouse interior"
+/>
+
+<div class="overlay"></div>
+
+<div class="relative z-10 p-10 h-full flex flex-col justify-end">
+<h3 class="text-4xl font-black mb-4">Warehouse Intelligence</h3>
+<p class="text-slate-300 max-w-md">
+Monitor docks, stock flow and bottlenecks in real time with AI recommendations.
+</p>
+</div>
+
+</div>
+
+<div class="card rounded-[2rem] min-h-[520px] relative">
+
+<img
+src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80"
+class="hero-img"
+alt="Night city transportation network"
+/>
+
+<div class="overlay"></div>
+
+<div class="relative z-10 p-10 h-full flex flex-col justify-end">
+<h3 class="text-4xl font-black mb-4">Network Visibility</h3>
+<p class="text-slate-300 max-w-md">
+See routes, shipments and transport status across regions from one command center.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="py-28 px-6">
+<div class="max-w-7xl mx-auto text-center">
+
+<h2 class="text-5xl font-extrabold mb-14">Operational Impact</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="card rounded-3xl p-10">
+<div class="text-6xl font-black text-cyan mb-4">2.4x</div>
+<div class="text-xl font-bold mb-2">Faster Decisions</div>
+<p class="text-slate-400">No more fragmented updates or spreadsheet chaos.</p>
+</div>
+
+<div class="card rounded-3xl p-10">
+<div class="text-6xl font-black text-cyan mb-4">-18%</div>
+<div class="text-xl font-bold mb-2">Fuel Waste</div>
+<p class="text-slate-400">Optimize routes and reduce empty mileage.</p>
+</div>
+
+<div class="card rounded-3xl p-10">
+<div class="text-6xl font-black text-cyan mb-4">99%</div>
+<div class="text-xl font-bold mb-2">Live Visibility</div>
+<p class="text-slate-400">Track movement and assets instantly.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-28 px-6">
+<div class="max-w-7xl mx-auto">
+
+<div class="text-center mb-16">
+<h2 class="text-5xl font-extrabold mb-4">Simple Pricing</h2>
+<p class="text-slate-400">Scale with your logistics network.</p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+
+<div class="card rounded-[2rem] p-10">
+<h3 class="text-2xl font-black mb-2">Starter</h3>
+<div class="text-5xl font-black mb-6">$490</div>
+<button class="w-full border border-white/10 py-4 rounded-2xl font-bold">Choose</button>
+</div>
+
+<div class="rounded-[2rem] p-10 border border-cyan bg-gradient-to-b from-cyan/10 to-white/3 shadow-2xl">
+<div class="text-xs uppercase tracking-[0.25em] text-cyan font-black mb-4">Most Popular</div>
+<h3 class="text-2xl font-black mb-2">Growth</h3>
+<div class="text-5xl font-black mb-6">$990</div>
+<button class="w-full glow-btn text-black py-4 rounded-2xl font-black">Choose</button>
+</div>
+
+<div class="card rounded-[2rem] p-10">
+<h3 class="text-2xl font-black mb-2">Enterprise</h3>
+<div class="text-5xl font-black mb-6">Custom</div>
+<button class="w-full border border-white/10 py-4 rounded-2xl font-bold">Talk Sales</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="py-28 px-6">
+<div class="max-w-5xl mx-auto card rounded-[2rem] p-12 text-center">
+
+<h2 class="text-5xl font-extrabold mb-6">Book a Live Product Walkthrough</h2>
+<p class="text-slate-400 text-lg max-w-2xl mx-auto mb-10">
+See how ORBITAL FLOW would manage your fleet, warehouse and routing ecosystem.
+</p>
+
+<div class="grid md:grid-cols-3 gap-4 mb-6">
+<input placeholder="Your Name" class="bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+<input placeholder="Company Email" class="bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+<input placeholder="Company Name" class="bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
+</div>
+
+<button class="glow-btn text-black px-10 py-5 rounded-2xl font-black text-lg">
+REQUEST DEMO
+</button>
+
+</div>
+</section>
+
+<footer class="py-12 px-6 border-t border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-6 justify-between items-center">
+<div class="font-black text-xl">ORBITAL FLOW</div>
+<div class="text-slate-500 text-sm">© 2026 Fictional B2B Concept Site.</div>
+<div class="text-slate-500 text-sm">Privacy • Security • Terms</div>
+</div>
+</footer>
+
+<script>
+const lenis = new Lenis();
+function raf(time){
+lenis.raf(time);
+requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+lucide.createIcons();
+
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.from(".hero-copy > *",{
+y:40,
+opacity:0,
+duration:1,
+stagger:0.12,
+ease:"power3.out"
+});
+
+gsap.utils.toArray(".card").forEach(el=>{
+gsap.from(el,{
+scrollTrigger:{trigger:el,start:"top 88%"},
+y:40,
+opacity:0,
+duration:.8
+});
+});
+
+gsap.to(".parallax",{
+y:40,
+scrollTrigger:{
+trigger:"body",
+start:"top top",
+end:"bottom bottom",
+scrub:true
+}
+});
+</script>
+
+</body>
+</html>
